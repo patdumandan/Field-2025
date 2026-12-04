@@ -65,10 +65,14 @@ fit_move_musk=move_mod$sample(
   iter_sampling = 2000,seed = 123,
   adapt_delta = 0.95)
 
+fit_move_musk$save_object("kobb_move_muscids.rds")
+
 fit_speed_musk=speed_mod$sample(
   data = musk_speeddata_stan, chains = 4,
   iter_warmup = 500,iter_sampling = 2000,seed = 123,
   adapt_delta = 0.95)
+
+fit_speed_musk$save_object("kobb_speed_muscids.rds")
 
 fit_speed_musk$diagnostic_summary()
 fit_move_musk$diagnostic_summary()
@@ -83,6 +87,9 @@ fit_speed_musk$summary(
     "rmax",
     "cv",
     "b_weight"))
+
+fit_move_musk=readRDS("C:\\pdumandanSLU\\PatD-SLU\\SLU\\TEMPNET\\2025\\Field-2025\\kobb_move_muscids.RDS")
+fit_speed_musk=readRDS("C:\\pdumandanSLU\\PatD-SLU\\SLU\\TEMPNET\\2025\\Field-2025\\kobb_speed_muscids.RDS")
 
 #MOVEMENT####
 musk_movement_draws=fit_move_musk$draws(variables = "movement_pred",format = "matrix")

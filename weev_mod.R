@@ -53,7 +53,7 @@ weev_speeddata_stan=list(
   weight=weev_speed_dat$weight_z,
   temp_pred = weev_temp_pred)
 
-tpc_mod_weev=cmdstan_model("flex_tpc.stan")
+#tpc_mod_weev=cmdstan_model("flex_tpc.stan")
 speed_mod_weev=cmdstan_model("speed_mod.stan") #speed model
 move_mod_weev=cmdstan_model("movement_mod.stan") #movement model
 
@@ -63,11 +63,15 @@ fit_move_weev=move_mod_weev$sample(
   iter_sampling = 2000,seed = 123,
   adapt_delta = 0.95)
 
+#fit_move_weev$save_object("kobb_move_weevils.rds")
+
 fit_speed_weev=speed_mod_weev$sample(
   data = weev_speeddata_stan,
   chains = 4,iter_warmup = 500,
   iter_sampling = 2000,seed = 123,
   adapt_delta = 0.95)
+
+#fit_speed_weev$save_object("kobb_speed_weevils.rds")
 
 fit_speed_weev$diagnostic_summary()
 fit_move_weev$diagnostic_summary()
@@ -83,24 +87,9 @@ fit_speed_weev$summary(
     "cv",
     "b_weight"))
 
-n_draw_lines <- 100
-set.seed(123)
+fit_move_weev=readRDS("C:\\pdumandanSLU\\PatD-SLU\\SLU\\TEMPNET\\2025\\Field-2025\\kobb_move_weevils.RDS")
+fit_speed_weev=readRDS("C:\\pdumandanSLU\\PatD-SLU\\SLU\\TEMPNET\\2025\\Field-2025\\kobb_speed_weevils.RDS")
 
-summarise_curve = function(draw_matrix, temp_pred) {
-  data.frame(
-    temp = temp_pred,
-    median = apply(draw_matrix,2,median),
-    mean = apply(draw_matrix,2,mean),
-    lower = apply(draw_matrix,2,quantile,probs = 0.025),
-    upper = apply(draw_matrix,2,quantile,probs = 0.975))}
-
-posterior_lines= function(draw_matrix,temp_pred,n_draws = 100) {
-  n_draws <- min(n_draws,nrow(draw_matrix))
-  selected <- sample(seq_len(nrow(draw_matrix)),n_draws)
-  as.data.frame(draw_matrix[selected, , drop = FALSE])%>%
-    mutate(draw = seq_len(n_draws))%>%
-    pivot_longer(cols = -draw,names_to = "prediction",values_to = "value" )%>%
-    group_by(draw)%>%mutate(temp = temp_pred) %>%ungroup()}
 
 #MOVEMENT####
 weev_movement_draws=fit_move_weev$draws(variables = "movement_pred",format = "matrix")

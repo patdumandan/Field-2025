@@ -72,11 +72,11 @@ tpc_mod_cran=cmdstan_model("flex_tpc.stan") #speed+movement model
 speed_mod=cmdstan_model("speed_mod.stan") #speed model
 move_mod=cmdstan_model("movement_mod.stan") #movement model
 
-fit_cran=tpc_mod_cran$sample(
-                     data = cran_data_stan,
-                     chains = 4,iter_warmup = 500,
-                     iter_sampling = 2000,seed = 123,
-                     adapt_delta = 0.95)
+# fit_cran=tpc_mod_cran$sample(
+#                      data = cran_data_stan,
+#                      chains = 4,iter_warmup = 500,
+#                      iter_sampling = 2000,seed = 123,
+#                      adapt_delta = 0.95)
 # 
 # fit_cran$summary(
 #   variables = c(
@@ -97,11 +97,15 @@ fit_move_cran=move_mod$sample(
   iter_sampling = 2000,seed = 123,
   adapt_delta = 0.95)
 
+#fit_move_cran$save_object("zac_move_craneflies.rds")
+
 fit_speed_cran=speed_mod$sample(
   data = cran_speeddata_stan,
   chains = 4,iter_warmup = 500,
   iter_sampling = 2000,seed = 123,
   adapt_delta = 0.95)
+
+#fit_speed_cran$save_object("zac_speed_craneflies.rds")
 
 fit_speed_cran$diagnostic_summary()
 fit_move_cran$diagnostic_summary()
@@ -116,86 +120,89 @@ fit_speed_cran$summary(
     "rmax",
     "cv",
     "b_weight"))
-
-cran_movement_draws <- fit_cran$draws("movement_pred",format = "matrix")
-
-cran_speed_draws <- fit_cran$draws("speed_pred",format = "matrix")
-
-cran_overall_draws <- fit_cran$draws("overall_pred",format = "matrix")
-
-cran_overall_obs=cran_dat%>%
-  mutate(observed_performance = if_else(movement == 1,speed,0))
-
-cran_overall_curve <- data.frame(
-  temp = cran_temp_pred,
-  mean = apply(cran_overall_draws,2,mean),
-  lower = apply(cran_overall_draws,2,quantile,0.025),
-  upper = apply(cran_overall_draws,2,quantile,0.975))
-
-#SPEED
-cran_speed_pars=fit_cran$draws(variables = c("Tmin", "Tmax", "alpha", "beta", "Topt"),
-                               format = "data.frame")
-cran_speed_Topt=(cran_speed_pars$alpha * cran_speed_pars$Tmax +
-                   (1 - cran_speed_pars$alpha) * cran_speed_pars$Tmin)
-
-quantile(cran_speed_Topt,probs = c(0.025, 0.5, 0.975)) 
-
-#MOVEMENT
-cran_movement_draws=fit_cran$draws(variables = "movement_pred",format = "matrix")
-
-cran_movement_Topt=apply(cran_movement_draws,1,function(x) {cran_temp_pred[which.max(x)]})
-
-quantile(cran_movement_Topt,probs = c(0.025, 0.5, 0.975))
-
-#OVERALL
-cran_overall_draws=fit_cran$draws(variables = "overall_pred",format = "matrix")
-
-cran_overall_Topt=apply(cran_overall_draws,1,function(x) {cran_temp_pred[which.max(x)]})
-
-quantile(cran_overall_Topt,probs = c(0.025, 0.5, 0.975))
-
-#THERMAL LIMITS
-
-# Posterior medians
-cran_Topt_med=median(cran_overall_Topt)
-cran_Tmin_med=median(cran_speed_pars$Tmin)
-cran_Tmax_med=median(cran_speed_pars$Tmax)
-
-#alpha
-cran_alpha_med=median(cran_speed_pars$alpha)
-quantile(cran_speed_pars$alpha, probs = c(0.025, 0.5, 0.975))
-
-#beta
-cran_beta_med=median(cran_speed_pars$beta)
-
-n_draws_to_plot <- 100
-
-cran_draw_ids <- sample(seq_len(nrow(cran_overall_draws)),n_draws_to_plot)
-
-cran_overall_lines <- as.data.frame(cran_overall_draws[cran_draw_ids, , drop = FALSE]) %>%
-  mutate(draw = seq_len(n_draws_to_plot)) %>%
-  pivot_longer(cols = -draw,names_to = "temp_index",values_to = "overall_perf") %>%
-  group_by(draw) %>%
-  mutate(temp = cran_temp_pred) %>%
-  ungroup()
-
-ggplot() +geom_line(data = cran_overall_lines,aes(x = temp, y = overall_perf, group = draw),
-                    alpha = 0.25,linewidth = 0.3) +
-  geom_point(data = cran_overall_obs,aes(x = loc_temp, y = observed_performance),
-    inherit.aes = FALSE,alpha = 0.4) +
-  geom_line(data = cran_overall_curve,aes(x = temp, y = mean),linewidth = 1) +
-  theme_classic() +
-  labs(x = "Temperature (°C)", y = "overall performance") +
-  ggtitle("craneflies (ZAC only)") +
-  geom_vline(xintercept = cran_Topt_med, lty = 2, col = "black", lwd = 1) +
-  geom_vline(xintercept = cran_Tmin_med, lty = 2, col = "grey", lwd = 1) +
-  geom_vline(xintercept = cran_Tmax_med, lty = 2, col = "grey", lwd = 1) +
-  annotate( "text", x = Inf, y = Inf,
-            label = paste0( "\u03b1 = ", round(cran_alpha_med, 3),
-      "\n\u03b2 = ", round(cran_beta_med, 3)), hjust = 2.5,vjust = 1.2)
-
+# 
+# cran_movement_draws <- fit_cran$draws("movement_pred",format = "matrix")
+# 
+# cran_speed_draws <- fit_cran$draws("speed_pred",format = "matrix")
+# 
+# cran_overall_draws <- fit_cran$draws("overall_pred",format = "matrix")
+# 
+# cran_overall_obs=cran_dat%>%
+#   mutate(observed_performance = if_else(movement == 1,speed,0))
+# 
+# cran_overall_curve <- data.frame(
+#   temp = cran_temp_pred,
+#   mean = apply(cran_overall_draws,2,mean),
+#   lower = apply(cran_overall_draws,2,quantile,0.025),
+#   upper = apply(cran_overall_draws,2,quantile,0.975))
+# 
+# #SPEED
+# cran_speed_pars=fit_cran$draws(variables = c("Tmin", "Tmax", "alpha", "beta", "Topt"),
+#                                format = "data.frame")
+# cran_speed_Topt=(cran_speed_pars$alpha * cran_speed_pars$Tmax +
+#                    (1 - cran_speed_pars$alpha) * cran_speed_pars$Tmin)
+# 
+# quantile(cran_speed_Topt,probs = c(0.025, 0.5, 0.975)) 
+# 
+# #MOVEMENT
+# cran_movement_draws=fit_cran$draws(variables = "movement_pred",format = "matrix")
+# 
+# cran_movement_Topt=apply(cran_movement_draws,1,function(x) {cran_temp_pred[which.max(x)]})
+# 
+# quantile(cran_movement_Topt,probs = c(0.025, 0.5, 0.975))
+# 
+# #OVERALL
+# cran_overall_draws=fit_cran$draws(variables = "overall_pred",format = "matrix")
+# 
+# cran_overall_Topt=apply(cran_overall_draws,1,function(x) {cran_temp_pred[which.max(x)]})
+# 
+# quantile(cran_overall_Topt,probs = c(0.025, 0.5, 0.975))
+# 
+# #THERMAL LIMITS
+# 
+# # Posterior medians
+# cran_Topt_med=median(cran_overall_Topt)
+# cran_Tmin_med=median(cran_speed_pars$Tmin)
+# cran_Tmax_med=median(cran_speed_pars$Tmax)
+# 
+# #alpha
+# cran_alpha_med=median(cran_speed_pars$alpha)
+# quantile(cran_speed_pars$alpha, probs = c(0.025, 0.5, 0.975))
+# 
+# #beta
+# cran_beta_med=median(cran_speed_pars$beta)
+# 
+# n_draws_to_plot <- 100
+# 
+# cran_draw_ids <- sample(seq_len(nrow(cran_overall_draws)),n_draws_to_plot)
+# 
+# cran_overall_lines <- as.data.frame(cran_overall_draws[cran_draw_ids, , drop = FALSE]) %>%
+#   mutate(draw = seq_len(n_draws_to_plot)) %>%
+#   pivot_longer(cols = -draw,names_to = "temp_index",values_to = "overall_perf") %>%
+#   group_by(draw) %>%
+#   mutate(temp = cran_temp_pred) %>%
+#   ungroup()
+# 
+# ggplot() +geom_line(data = cran_overall_lines,aes(x = temp, y = overall_perf, group = draw),
+#                     alpha = 0.25,linewidth = 0.3) +
+#   geom_point(data = cran_overall_obs,aes(x = loc_temp, y = observed_performance),
+#     inherit.aes = FALSE,alpha = 0.4) +
+#   geom_line(data = cran_overall_curve,aes(x = temp, y = mean),linewidth = 1) +
+#   theme_classic() +
+#   labs(x = "Temperature (°C)", y = "overall performance") +
+#   ggtitle("craneflies (ZAC only)") +
+#   geom_vline(xintercept = cran_Topt_med, lty = 2, col = "black", lwd = 1) +
+#   geom_vline(xintercept = cran_Tmin_med, lty = 2, col = "grey", lwd = 1) +
+#   geom_vline(xintercept = cran_Tmax_med, lty = 2, col = "grey", lwd = 1) +
+#   annotate( "text", x = Inf, y = Inf,
+#             label = paste0( "\u03b1 = ", round(cran_alpha_med, 3),
+#       "\n\u03b2 = ", round(cran_beta_med, 3)), hjust = 2.5,vjust = 1.2)
+# 
 
 ##NEW MOD, SIMPLER
+
+fit_move_cran=readRDS("C:\\pdumandanSLU\\PatD-SLU\\SLU\\TEMPNET\\2025\\Field-2025\\zac_move_craneflies.RDS")
+fit_speed_cran=readRDS("C:\\pdumandanSLU\\PatD-SLU\\SLU\\TEMPNET\\2025\\Field-2025\\zac_speed_craneflies.RDS")
 
 #MOVEMENT####
 cran_movement_draws=fit_move_cran$draws(variables = "movement_pred",format = "matrix")

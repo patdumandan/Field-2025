@@ -74,7 +74,6 @@ model {
   Topt ~ normal(0.5 *(min(temp)+max(temp)), 0.5*(max(temp)-min(temp)));
 
   dTmin ~ lognormal(log(2.5),0.6);
-
   dTmax ~ lognormal(log(2.5),0.6);
 
   rmax ~ normal(0,2);
@@ -114,8 +113,9 @@ generated quantities {
   }
 
   for (i in 1:N) {
-
-    real mu=flex_tpc(temp[i],Tmin,Tmax,rmax,alpha,beta);
+    real mu_tpc=flex_tpc(temp[i],Tmin,Tmax,rmax,alpha,beta);
+    
+    real mu =mu_tpc *exp(b_weight*weight[i]);
     
    // real mu =mu_population *exp(ID_effect[ID[i]]);
 

@@ -20,11 +20,13 @@ ws_dat=ecophys_dat%>%
          !is.na(movement),
          !is.na(Time_sec))%>%
   mutate(indiv_ID=as.integer(as.factor(Sample_ID)))
+ #filter(!loc_temp>43)#filter out those above CTmax 2026
 
 ws_speed_dat=ws_dat %>%
   filter(movement == 1,!is.na(speed),speed > 0)%>%
   mutate(ID_factor = factor(indiv_ID),ID_stan = as.integer(ID_factor),
-         speed_scaled=speed/max(speed))
+         speed_scaled=speed/max(speed))%>%
+  filter(!is.na(weight_z))
 
 ws_temp_pred <- seq(
   min(ws_dat$loc_temp),
@@ -51,6 +53,7 @@ ws_speeddata_stan=list(
   N_ID = nlevels(ws_speed_dat$ID_factor),
   ID = ws_speed_dat$ID_stan,
   N_pred = length(ws_temp_pred),
+  weight=ws_speed_dat$weight_z,
   temp_pred = ws_temp_pred)
 
 #tpc_mod_ws=cmdstan_model("flex_tpc.stan")
@@ -63,10 +66,14 @@ fit_move_ws=move_mod_ws$sample(
   iter_sampling = 2000,seed = 123,
   adapt_delta = 0.95)
 
+#fit_move_ws$save_object("zac_move_spiders.rds")
+
 fit_speed_ws=speed_mod_ws$sample(
   data = ws_speeddata_stan, chains = 4,
   iter_warmup = 500,iter_sampling = 2000,seed = 123,
   adapt_delta = 0.95)
+
+#fit_speed_ws$save_object("zac_speed_spiders.rds")
 
 fit_speed_ws$diagnostic_summary()
 fit_move_ws$diagnostic_summary()
@@ -80,6 +87,9 @@ fit_speed_ws$summary(
     "beta",
     "rmax",
     "cv"))
+
+fit_move_ws=readRDS("C:\\pdumandanSLU\\PatD-SLU\\SLU\\TEMPNET\\2025\\Field-2025\\zac_move_spiders.RDS")
+fit_speed_ws=readRDS("C:\\pdumandanSLU\\PatD-SLU\\SLU\\TEMPNET\\2025\\Field-2025\\zac_speed_spiders.RDS")
 
 #MOVEMENT####
 ws_movement_draws=fit_move_ws$draws(variables = "movement_pred",format = "matrix")

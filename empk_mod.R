@@ -65,10 +65,14 @@ fit_move_empk=move_mod$sample(
   iter_sampling = 2000,seed = 123,
   adapt_delta = 0.95)
 
+#fit_move_empk$save_object("kobb_move_empidids.rds")
+
 fit_speed_empk=speed_mod$sample(
   data = empk_speeddata_stan, chains = 4,
   iter_warmup = 500,iter_sampling = 2000,seed = 123,
   adapt_delta = 0.95)
+
+#fit_speed_empk$save_object("kobb_speed_empidids.rds")
 
 fit_speed_empk$diagnostic_summary()
 fit_move_empk$diagnostic_summary()
@@ -83,6 +87,9 @@ fit_speed_empk$summary(
     "rmax",
     "cv",
     "b_weight"))
+
+fit_move_empk=readRDS("C:\\pdumandanSLU\\PatD-SLU\\SLU\\TEMPNET\\2025\\Field-2025\\kobb_move_empidids.RDS")
+fit_speed_empk=readRDS("C:\\pdumandanSLU\\PatD-SLU\\SLU\\TEMPNET\\2025\\Field-2025\\kobb_speed_empidids.RDS")
 
 #MOVEMENT####
 empk_movement_draws=fit_move_empk$draws(variables = "movement_pred",format = "matrix")
@@ -110,7 +117,7 @@ empk_speed_lines=posterior_lines(empk_speed_draws,empk_temp_pred,n_draws = n_dra
 empk_speed_pars=fit_speed_empk$draws(variables=c("Topt","Tmin", "Tmax", "alpha", 
                                                "beta", "rmax", "cv"),
                                    format = "data.frame")%>%
-  mutate(rmax_orig=rmax*max(ws_speed_dat$speed))
+  mutate(rmax_orig=rmax*max(empk_speed_dat$speed))
 
 #OVERALL PERFORMANCE
 

@@ -65,11 +65,15 @@ fit_move_emp=move_mod$sample(
   iter_sampling = 2000,seed = 123,
   adapt_delta = 0.95)
 
+#fit_move_emp$save_object("zac_move_empidids.rds")
+
 fit_speed_emp=speed_mod$sample(
   data = emp_speeddata_stan,
   chains = 4,iter_warmup = 500,
   iter_sampling = 2000,seed = 123,
   adapt_delta = 0.95)
+
+#fit_speed_emp$save_object("zac_speed_empidids.rds")
 
 fit_speed_emp$diagnostic_summary()
 fit_move_emp$diagnostic_summary()
@@ -84,6 +88,9 @@ fit_speed_emp$summary(
     "rmax",
     "cv",
     "b_weight"))
+
+fit_move_emp=readRDS("C:\\pdumandanSLU\\PatD-SLU\\SLU\\TEMPNET\\2025\\Field-2025\\zac_move_empidids.RDS")
+fit_speed_emp=readRDS("C:\\pdumandanSLU\\PatD-SLU\\SLU\\TEMPNET\\2025\\Field-2025\\zac_speed_empidids.RDS")
 
 #MOVEMENT####
 emp_movement_draws=fit_move_emp$draws(variables = "movement_pred",format = "matrix")

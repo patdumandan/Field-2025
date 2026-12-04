@@ -53,7 +53,7 @@ mus_speeddata_stan=list(
   weight=mus_speed_dat$weight_z,
   temp_pred = mus_temp_pred)
 
-tpc_mod_mus=cmdstan_model("flex_tpc.stan")
+#tpc_mod_mus=cmdstan_model("flex_tpc.stan")
 speed_mod=cmdstan_model("speed_mod.stan") #speed model
 move_mod=cmdstan_model("movement_mod.stan") #movement model
 
@@ -70,11 +70,15 @@ fit_move_mus=move_mod$sample(
   iter_sampling = 2000,seed = 123,
   adapt_delta = 0.95)
 
+#fit_move_mus$save_object("zac_move_muscids.rds")
+
 fit_speed_mus=speed_mod$sample(
   data = mus_speeddata_stan,
   chains = 4,iter_warmup = 500,
   iter_sampling = 2000,seed = 123,
   adapt_delta = 0.95)
+
+#fit_speed_mus$save_object("zac_speed_muscids.rds")
 
 fit_speed_mus$diagnostic_summary()
 fit_move_mus$diagnostic_summary()
@@ -90,24 +94,8 @@ fit_speed_mus$summary(
     "cv",
     "b_weight"))
 
-n_draw_lines <- 100
-set.seed(123)
-
-summarise_curve = function(draw_matrix, temp_pred) {
-  data.frame(
-    temp = temp_pred,
-    median = apply(draw_matrix,2,median),
-    mean = apply(draw_matrix,2,mean),
-    lower = apply(draw_matrix,2,quantile,probs = 0.025),
-    upper = apply(draw_matrix,2,quantile,probs = 0.975))}
-
-posterior_lines= function(draw_matrix,temp_pred,n_draws = 100) {
-  n_draws <- min(n_draws,nrow(draw_matrix))
-  selected <- sample(seq_len(nrow(draw_matrix)),n_draws)
-  as.data.frame(draw_matrix[selected, , drop = FALSE])%>%
-    mutate(draw = seq_len(n_draws))%>%
-    pivot_longer(cols = -draw,names_to = "prediction",values_to = "value" )%>%
-    group_by(draw)%>%mutate(temp = temp_pred) %>%ungroup()}
+fit_move_mus=readRDS("C:\\pdumandanSLU\\PatD-SLU\\SLU\\TEMPNET\\2025\\Field-2025\\zac_move_muscids.RDS")
+fit_speed_mus=readRDS("C:\\pdumandanSLU\\PatD-SLU\\SLU\\TEMPNET\\2025\\Field-2025\\zac_speed_muscids.RDS")
 
 #MOVEMENT####
 mus_movement_draws=fit_move_mus$draws(variables = "movement_pred",format = "matrix")

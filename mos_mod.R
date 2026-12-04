@@ -57,23 +57,21 @@ mos_speeddata_stan=list(
 speed_mod=cmdstan_model("speed_mod.stan") #speed model
 move_mod=cmdstan_model("movement_mod.stan") #movement model
 
-fit_mos=tpc_mod_mos$sample(
-  data = mos_data_stan,
-  chains = 4,iter_warmup = 500,
-  iter_sampling = 2000,seed = 123,
-  adapt_delta = 0.95)
-
 fit_move_mos=move_mod$sample(
   data = mos_movedata_stan,
   chains = 4,iter_warmup = 500,
   iter_sampling = 2000,seed = 123,
   adapt_delta = 0.95)
 
+#fit_move_mos$save_object("zac_move_mosquitoes.rds")
+
 fit_speed_mos=speed_mod$sample(
   data = mos_speeddata_stan,
   chains = 4,iter_warmup = 500,
   iter_sampling = 2000,seed = 123,
   adapt_delta = 0.95)
+
+#fit_speed_mos$save_object("zac_speed_mosquitoes.rds")
 
 fit_speed_mos$diagnostic_summary()
 fit_move_mos$diagnostic_summary()
@@ -88,25 +86,8 @@ fit_speed_mos$summary(
     "rmax",
     "cv",
     "b_weight"))
-
-n_draw_lines <- 100
-set.seed(123)
-
-summarise_curve = function(draw_matrix, temp_pred) {
-  data.frame(
-    temp = temp_pred,
-    median = apply(draw_matrix,2,median),
-    mean = apply(draw_matrix,2,mean),
-    lower = apply(draw_matrix,2,quantile,probs = 0.025),
-    upper = apply(draw_matrix,2,quantile,probs = 0.975))}
-
-posterior_lines= function(draw_matrix,temp_pred,n_draws = 100) {
-  n_draws <- min(n_draws,nrow(draw_matrix))
-  selected <- sample(seq_len(nrow(draw_matrix)),n_draws)
-  as.data.frame(draw_matrix[selected, , drop = FALSE])%>%
-    mutate(draw = seq_len(n_draws))%>%
-    pivot_longer(cols = -draw,names_to = "prediction",values_to = "value" )%>%
-    group_by(draw)%>%mutate(temp = temp_pred) %>%ungroup()}
+fit_move_mos=readRDS("C:\\pdumandanSLU\\PatD-SLU\\SLU\\TEMPNET\\2025\\Field-2025\\zac_move_mosquitoes.RDS")
+fit_speed_mos=readRDS("C:\\pdumandanSLU\\PatD-SLU\\SLU\\TEMPNET\\2025\\Field-2025\\zac_speed_mosquitoes.RDS")
 
 #MOVEMENT####
 mos_movement_draws=fit_move_mos$draws(variables = "movement_pred",format = "matrix")

@@ -73,11 +73,15 @@ fit_move_seedb=move_mod_seedb$sample(
   iter_sampling = 2000,seed = 123,
   adapt_delta = 0.95)
 
+#fit_move_seedb$save_object("kobb_move_seedbugs.rds")
+
 fit_speed_seedb=speed_mod_seedb$sample(
   data = seedb_speeddata_stan,
   chains = 4,iter_warmup = 500,
   iter_sampling = 2000,seed = 123,
   adapt_delta = 0.95)
+
+#fit_speed_seedb$save_object("kobb_speed_seedbugs.rds")
 
 fit_speed_seedb$diagnostic_summary()
 fit_move_seedb$diagnostic_summary()
@@ -92,6 +96,9 @@ fit_speed_seedb$summary(
     "rmax",
     "cv",
     "b_weight"))
+
+fit_move_seedb=readRDS("C:\\pdumandanSLU\\PatD-SLU\\SLU\\TEMPNET\\2025\\Field-2025\\kobb_move_seedbugs.RDS")
+fit_speed_seedb=readRDS("C:\\pdumandanSLU\\PatD-SLU\\SLU\\TEMPNET\\2025\\Field-2025\\kobb_speed_seedbugs.RDS")
 
 #MOVEMENT####
 seedb_movement_draws=fit_move_seedb$draws(variables = "movement_pred",format = "matrix")
