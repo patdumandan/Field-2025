@@ -45,7 +45,7 @@ ecophys_dat=ecophys_data%>%
                              Location== "Zackenberg" ~ "high arctic"),
   weight_z=as.numeric(scale(Weight_g)))
 
-write.csv(ecophys_dat, "ecophys_dat.csv")
+#write.csv(ecophys_dat, "ecophys_dat.csv")
 
 #proceed to data_exploration.R file, if you want to visualize the data
 
