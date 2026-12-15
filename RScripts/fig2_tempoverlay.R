@@ -160,3 +160,49 @@ cran_f2=ggplot()+geom_area(data = temp_density_df,aes(x = temp,y = density_scale
                      labels = scales::label_percent())+
   labs(x = "Temperature (°C)",y = "Relative locomotor performance")+
   theme_classic(base_size = 14)+ggtitle("craneflies")
+
+#predicted performance####
+get_env_performance=function(relative_draws,temp_pred,env_temp) {
+  
+  env_temp <- env_temp[is.finite(env_temp)]
+  
+  stopifnot(length(env_temp) > 0)
+  
+  # Check whether temperatures are covered by prediction grid
+  covered <- env_temp >= min(temp_pred) &
+    env_temp <= max(temp_pred)
+  
+  if (!all(covered)) {
+    warning("Some environmental temperatures are outside the prediction grid.")}
+  
+  env_temp_use <- env_temp[covered]
+  
+  stopifnot(length(env_temp_use) > 0)
+  
+  # Calculate expected performance for each posterior draw
+  expected <- apply(relative_draws, 1,function(x) {
+    pred <- approx(x = temp_pred,y = x,xout = env_temp_use)$y
+    mean(pred)})
+  
+  return(list(draws = expected,
+              summary= 
+                quantile(expected,probs = c(0.025, 0.5, 0.975)),
+              coverage = mean(covered)))}
+
+emp_perf=get_env_performance(relative_draws = emp_relative_draws,
+                             temp_pred = emp_temp_pred,env_temp = airtemp_dat_summer$Temp)
+
+mos_perf=get_env_performance(relative_draws = mos_relative_draws,
+                             temp_pred = mos_temp_pred,env_temp = airtemp_dat_summer$Temp)
+mus_perf=get_env_performance(relative_draws = mus_relative_draws,
+                             temp_pred = mus_temp_pred,env_temp = airtemp_dat_summer$Temp)
+ws_perf=get_env_performance(relative_draws = ws_relative_draws,
+                            temp_pred = ws_temp_pred,env_temp = airtemp_dat_summer$Temp)
+cran_perf=get_env_performance(relative_draws = cran_relative_draws,
+                              temp_pred = cran_temp_pred,env_temp = airtemp_dat_summer$Temp)
+
+emp_perf$summary
+mos_perf$summary
+mus_perf$summary
+ws_perf$summary
+cran_perf$summary

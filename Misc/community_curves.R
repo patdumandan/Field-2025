@@ -34,6 +34,7 @@ zac_lines_relative= zac_line%>%group_by(taxon,draw)%>%
 
 zac_curves_relative= zac_curve%>%group_by(taxon) %>%
   mutate(relative_value =median/max(median)) %>%ungroup()
+
 zac_comm=ggplot()+geom_line(data = zac_lines_relative, aes(x = temp,y = relative_value,
                                                   group = interaction(taxon, draw),colour = taxon),
                    alpha = 0.08,linewidth = 0.25)+geom_line(
