@@ -5,7 +5,7 @@ require(ggplot2)
 require(stringr)
 require(lubridate)
 
-filepath = "C:\\pdumandanSLU\\PatD-SLU\\SLU\\TEMPNET\\2025\\Field-2025"
+filepath = "C:\\pdumandanSLU\\PatD-SLU\\SLU\\TEMPNET\\2025\\Field-2025\\raw_data"
 
 filename = paste(filepath, '\\ecophys_dat','.csv', sep = '')
 
@@ -94,8 +94,8 @@ fit_speed_mus$summary(
     "cv",
     "b_weight"))
 
-fit_move_mus=readRDS("C:\\pdumandanSLU\\PatD-SLU\\SLU\\TEMPNET\\2025\\Field-2025\\zac_move_muscids.RDS")
-fit_speed_mus=readRDS("C:\\pdumandanSLU\\PatD-SLU\\SLU\\TEMPNET\\2025\\Field-2025\\zac_speed_muscids.RDS")
+fit_move_mus=readRDS("C:\\pdumandanSLU\\PatD-SLU\\SLU\\TEMPNET\\2025\\Field-2025\\models\\zac_move_muscids.RDS")
+fit_speed_mus=readRDS("C:\\pdumandanSLU\\PatD-SLU\\SLU\\TEMPNET\\2025\\Field-2025\\models\\zac_speed_muscids.RDS")
 
 #MOVEMENT####
 mus_movement_draws=fit_move_mus$draws(variables = "movement_pred",format = "matrix")

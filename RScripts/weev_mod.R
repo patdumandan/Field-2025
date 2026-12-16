@@ -87,8 +87,8 @@ fit_speed_weev$summary(
     "cv",
     "b_weight"))
 
-fit_move_weev=readRDS("C:\\pdumandanSLU\\PatD-SLU\\SLU\\TEMPNET\\2025\\Field-2025\\kobb_move_weevils.RDS")
-fit_speed_weev=readRDS("C:\\pdumandanSLU\\PatD-SLU\\SLU\\TEMPNET\\2025\\Field-2025\\kobb_speed_weevils.RDS")
+fit_move_weev=readRDS("C:\\pdumandanSLU\\PatD-SLU\\SLU\\TEMPNET\\2025\\Field-2025\\models\\kobb_move_weevils.RDS")
+fit_speed_weev=readRDS("C:\\pdumandanSLU\\PatD-SLU\\SLU\\TEMPNET\\2025\\Field-2025\\models\\kobb_speed_weevils.RDS")
 
 
 #MOVEMENT####

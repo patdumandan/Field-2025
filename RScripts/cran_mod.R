@@ -201,8 +201,8 @@ fit_speed_cran$summary(
 
 ##NEW MOD, SIMPLER
 
-fit_move_cran=readRDS("C:\\pdumandanSLU\\PatD-SLU\\SLU\\TEMPNET\\2025\\Field-2025\\zac_move_craneflies.RDS")
-fit_speed_cran=readRDS("C:\\pdumandanSLU\\PatD-SLU\\SLU\\TEMPNET\\2025\\Field-2025\\zac_speed_craneflies.RDS")
+fit_move_cran=readRDS("C:\\pdumandanSLU\\PatD-SLU\\SLU\\TEMPNET\\2025\\Field-2025\\models\\zac_move_craneflies.RDS")
+fit_speed_cran=readRDS("C:\\pdumandanSLU\\PatD-SLU\\SLU\\TEMPNET\\2025\\Field-2025\\models\\zac_speed_craneflies.RDS")
 
 #MOVEMENT####
 cran_movement_draws=fit_move_cran$draws(variables = "movement_pred",format = "matrix")
@@ -276,10 +276,10 @@ cran_p_overall <- ggplot()+geom_line(data =cran_overall_lines,aes(x = temp,y = v
   geom_vline(xintercept=cran_Topt_med, lty=2, col="black", lwd=1)+
   geom_vline(xintercept=cran_Tmin_med, lty=2, col="grey", lwd=1)+
   geom_vline(xintercept=cran_Tmax_med, lty=2, col="grey", lwd=1)+
-  annotate( "text", x = Inf,y = Inf,
-            label = paste0("\u03b1 = ", round(cran_alpha_med, 3),
-                           "\n\u03b2 = ", round(cran_beta_med, 3)),
-            hjust = 2.5,vjust = 1.2)+labs(x = "Temperature (°C)",
-                                          y = "overall performance")
+  # annotate( "text", x = Inf,y = Inf,label = paste0("asymmetry = ", round(mus_func_alpha_med, 3),   "\n",
+  #           "breadth = ", round(mus_func_relbeta_med, 3)),hjust=2.05,vjust =2.2)+
+  labs(x = "Temperature (°C)", y = "overall performance")+
+  theme_classic()+labs(x = "Temperature (°C)",y="Functional locomotor performance")+
+  ggtitle("craneflies")
 
 cran_p_overall

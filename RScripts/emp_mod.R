@@ -89,8 +89,8 @@ fit_speed_emp$summary(
     "cv",
     "b_weight"))
 
-fit_move_emp=readRDS("C:\\pdumandanSLU\\PatD-SLU\\SLU\\TEMPNET\\2025\\Field-2025\\zac_move_empidids.RDS")
-fit_speed_emp=readRDS("C:\\pdumandanSLU\\PatD-SLU\\SLU\\TEMPNET\\2025\\Field-2025\\zac_speed_empidids.RDS")
+fit_move_emp=readRDS("C:\\pdumandanSLU\\PatD-SLU\\SLU\\TEMPNET\\2025\\Field-2025\\models\\zac_move_empidids.RDS")
+fit_speed_emp=readRDS("C:\\pdumandanSLU\\PatD-SLU\\SLU\\TEMPNET\\2025\\Field-2025\\models\\zac_speed_empidids.RDS")
 
 #MOVEMENT####
 emp_movement_draws=fit_move_emp$draws(variables = "movement_pred",format = "matrix")

@@ -1,6 +1,6 @@
 #2026 ONLY
-mos_CTmax_mean <- 33.23
-mos_CTmax_sd   <- 2.34
+mos_CTmax_mean <- 33.3
+mos_CTmax_sd   <- 2.70
 
 mos_func_prob=1-pnorm(mos_temp_pred,mean=mos_CTmax_mean,sd=mos_CTmax_sd)
 #we assume normal distribution of CTmax values
@@ -77,12 +77,10 @@ mos_p_func=ggplot()+geom_line(data = mos_func_overall_lines,
   geom_vline(xintercept = mos_func_Topt_med,linetype = 2)+
   geom_vline(xintercept=mos_func_Tmin_med, lty=2, col="grey", lwd=1)+
   geom_vline(xintercept=mos_func_Tmax_med, lty=2, col="grey", lwd=1)+
-  annotate( "text", x = Inf,y = Inf,
-            label = paste0("asymmetry = ", round(mos_func_alpha_med, 3),   "\n",
-                           "breadth = ", round(mos_func_relbeta_med, 3)),
-            hjust=2.05,vjust =2.2)+labs(x = "Temperature (°C)",
-                                        y = "overall performance")+
+  # annotate( "text", x = Inf,y = Inf,label = paste0("asymmetry = ", round(mus_func_alpha_med, 3),   "\n",
+  #           "breadth = ", round(mus_func_relbeta_med, 3)),hjust=2.05,vjust =2.2)+
+  labs(x = "Temperature (°C)", y = "overall performance")+
   theme_classic()+labs(x = "Temperature (°C)",y="Functional locomotor performance")+
-  ggtitle("mosquitoes (ZAC only)")
+  ggtitle("mosquitoes")
 
 mos_p_func

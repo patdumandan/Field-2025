@@ -1,5 +1,5 @@
-emp_CTmax_mean <- 32.55
-emp_CTmax_sd   <- 1.60
+emp_CTmax_mean <- 32.4
+emp_CTmax_sd   <- 3.16
 
 emp_func_prob=1-pnorm(emp_temp_pred,mean=emp_CTmax_mean,sd=emp_CTmax_sd)
 #we assume normal distribution of CTmax values
@@ -76,12 +76,10 @@ emp_p_func=ggplot()+geom_line(data = emp_func_overall_lines,
   geom_vline(xintercept = emp_func_Topt_med,linetype = 2)+
   geom_vline(xintercept=emp_func_Tmin_med, lty=2, col="grey", lwd=1)+
   geom_vline(xintercept=emp_func_Tmax_med, lty=2, col="grey", lwd=1)+
-  annotate( "text", x = Inf,y = Inf,
-            label = paste0("asymmetry = ", round(emp_func_alpha_med, 3),   "\n",
-                           "breadth = ", round(emp_func_relbeta_med, 3)),
-            hjust=2.05,vjust =2.2)+labs(x = "Temperature (°C)",
-                                        y = "overall performance")+
+  # annotate( "text", x = Inf,y = Inf,label = paste0("asymmetry = ", round(mus_func_alpha_med, 3),   "\n",
+  #           "breadth = ", round(mus_func_relbeta_med, 3)),hjust=2.05,vjust =2.2)+
+  labs(x = "Temperature (°C)", y = "overall performance")+
   theme_classic()+labs(x = "Temperature (°C)",y="Functional locomotor performance")+
-  ggtitle("empidids (ZAC only)")
+  ggtitle("empidids")
 
 emp_p_func

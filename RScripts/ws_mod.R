@@ -88,8 +88,8 @@ fit_speed_ws$summary(
     "rmax",
     "cv"))
 
-fit_move_ws=readRDS("C:\\pdumandanSLU\\PatD-SLU\\SLU\\TEMPNET\\2025\\Field-2025\\zac_move_spiders.RDS")
-fit_speed_ws=readRDS("C:\\pdumandanSLU\\PatD-SLU\\SLU\\TEMPNET\\2025\\Field-2025\\zac_speed_spiders.RDS")
+fit_move_ws=readRDS("C:\\pdumandanSLU\\PatD-SLU\\SLU\\TEMPNET\\2025\\Field-2025\\models\\zac_move_spiders.RDS")
+fit_speed_ws=readRDS("C:\\pdumandanSLU\\PatD-SLU\\SLU\\TEMPNET\\2025\\Field-2025\\models\\zac_speed_spiders.RDS")
 
 #MOVEMENT####
 ws_movement_draws=fit_move_ws$draws(variables = "movement_pred",format = "matrix")

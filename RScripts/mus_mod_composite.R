@@ -2,9 +2,8 @@
 # P(functional|T)= P(CTmax>T)
 
 #because we now want to do:L(T)=P(move)xE(speed|move,T)xP(func)
-#these include syrphid thAT hENRIEK id-D
-mus_CTmax_mean=35.97
-mus_CTmax_sd=2.84
+mus_CTmax_mean=36.73
+mus_CTmax_sd=2.89
 
 #mus_CTmax_mean=35.52
 #mus_CTmax_sd=2.94
@@ -85,13 +84,11 @@ mus_p_func=ggplot()+geom_line(data = mus_func_overall_lines,
   geom_vline(xintercept = mus_func_Topt_med,linetype = 2)+
   geom_vline(xintercept=mus_func_Tmin_med, lty=2, col="grey", lwd=1)+
   geom_vline(xintercept=mus_func_Tmax_med, lty=2, col="grey", lwd=1)+
-  annotate( "text", x = Inf,y = Inf,
-            label = paste0("asymmetry = ", round(mus_func_alpha_med, 3),   "\n",
-                           "breadth = ", round(mus_func_relbeta_med, 3)),
-            hjust=2.05,vjust =2.2)+labs(x = "Temperature (°C)",
-                                        y = "overall performance")+
+  # annotate( "text", x = Inf,y = Inf,label = paste0("asymmetry = ", round(mus_func_alpha_med, 3),   "\n",
+  #           "breadth = ", round(mus_func_relbeta_med, 3)),hjust=2.05,vjust =2.2)+
+  labs(x = "Temperature (°C)", y = "overall performance")+
   theme_classic()+labs(x = "Temperature (°C)",y="Functional locomotor performance")+
-  ggtitle("muscids (ZAC only)")
+  ggtitle("muscids (ZAC)")
 
 mus_p_func
 

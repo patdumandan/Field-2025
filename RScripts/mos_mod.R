@@ -86,8 +86,8 @@ fit_speed_mos$summary(
     "rmax",
     "cv",
     "b_weight"))
-fit_move_mos=readRDS("C:\\pdumandanSLU\\PatD-SLU\\SLU\\TEMPNET\\2025\\Field-2025\\zac_move_mosquitoes.RDS")
-fit_speed_mos=readRDS("C:\\pdumandanSLU\\PatD-SLU\\SLU\\TEMPNET\\2025\\Field-2025\\zac_speed_mosquitoes.RDS")
+fit_move_mos=readRDS("C:\\pdumandanSLU\\PatD-SLU\\SLU\\TEMPNET\\2025\\Field-2025\\models\\zac_move_mosquitoes.RDS")
+fit_speed_mos=readRDS("C:\\pdumandanSLU\\PatD-SLU\\SLU\\TEMPNET\\2025\\Field-2025\\models\\zac_speed_mosquitoes.RDS")
 
 #MOVEMENT####
 mos_movement_draws=fit_move_mos$draws(variables = "movement_pred",format = "matrix")
